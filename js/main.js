@@ -418,7 +418,8 @@ lightbox.addEventListener('touchend', e => {
   });
 
   const cities = [
-    { name: 'Saint-Denis', coords: [-20.879, 55.448], main: true,  label: '<strong>Le Couvreur</strong><br>Siège — Saint-Denis (974)' },
+    { name: 'Saint-Gilles-les-Bains', coords: [-21.0136, 55.2214], main: true,  label: '<strong>Les Toits Réunionnais</strong><br>Siège — Saint-Gilles-les-Bains (974)' },
+    { name: 'Saint-Denis', coords: [-20.879, 55.448], main: false, label: '<strong>Saint-Denis</strong><br>Zone d\'intervention' },
     { name: 'Saint-Paul',   coords: [-21.008, 55.274], main: false, label: '<strong>Saint-Paul</strong><br>Zone d\'intervention' },
     { name: 'Saint-Pierre', coords: [-21.339, 55.477], main: false, label: '<strong>Saint-Pierre</strong><br>Zone d\'intervention' },
     { name: 'Le Tampon',    coords: [-21.277, 55.525], main: false, label: '<strong>Le Tampon</strong><br>Zone d\'intervention' },
