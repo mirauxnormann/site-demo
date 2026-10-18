@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   LE COUVREUR — Main JS · La Réunion (974)
+   LES TOITS DE L’ÎLE — Main JS · La Réunion (974)
    ═══════════════════════════════════════════════ */
 
 // ─── Navbar scroll effect ───
@@ -30,28 +30,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
-
-// ─── Counter animation ───
-function animateCounter(el) {
-  const target = parseInt(el.dataset.target, 10);
-  const step = target / (1800 / 16);
-  let current = 0;
-  const timer = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = Math.floor(current);
-    if (current >= target) clearInterval(timer);
-  }, 16);
-}
-const statsObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.querySelectorAll('.stat-num').forEach(animateCounter);
-      statsObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.5 });
-const heroStats = document.querySelector('.hero-stats');
-if (heroStats) statsObserver.observe(heroStats);
 
 // ─── Gallery filter + lightbox integration ───
 const filterBtns = document.querySelectorAll('.filter-btn');
@@ -389,15 +367,21 @@ lightbox.addEventListener('touchend', e => {
 
   const reunionCenter = [-21.115, 55.536];
 
+  // Sur téléphone, le doigt doit faire défiler la page et non rester bloqué dans la carte
+  // (le zoom par pincement et les boutons +/- restent disponibles).
+  const touch = L.Browser.mobile;
   const map = L.map('zonesMap', {
     center: reunionCenter,
     zoom: 10,
     scrollWheelZoom: false,
+    dragging: !touch,
+    tap: false,
     zoomControl: true,
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>',
+  // Les tuiles CARTO exigent désormais une clé d'API : on utilise les tuiles OpenStreetMap.
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 19,
   }).addTo(map);
 
@@ -418,7 +402,7 @@ lightbox.addEventListener('touchend', e => {
   });
 
   const cities = [
-    { name: 'Saint-Gilles-les-Bains', coords: [-21.0136, 55.2214], main: true,  label: '<strong>Les Toits Réunionnais</strong><br>Siège — Saint-Gilles-les-Bains (974)' },
+    { name: 'Saint-Gilles-les-Bains', coords: [-21.0545, 55.2265], main: true,  label: '<strong>Les Toits de l\'Île</strong><br>48 rue des Sables, Saint-Gilles-les-Bains' },
     { name: 'Saint-Denis', coords: [-20.879, 55.448], main: false, label: '<strong>Saint-Denis</strong><br>Zone d\'intervention' },
     { name: 'Saint-Paul',   coords: [-21.008, 55.274], main: false, label: '<strong>Saint-Paul</strong><br>Zone d\'intervention' },
     { name: 'Saint-Pierre', coords: [-21.339, 55.477], main: false, label: '<strong>Saint-Pierre</strong><br>Zone d\'intervention' },
@@ -428,11 +412,16 @@ lightbox.addEventListener('touchend', e => {
   ];
 
   cities.forEach(city => {
-    const marker = L.marker(city.coords, { icon: city.main ? mainIcon : cityIcon })
+    L.marker(city.coords, { icon: city.main ? mainIcon : cityIcon })
       .addTo(map)
       .bindPopup(city.label);
-    if (city.main) marker.openPopup();
   });
+  map.fitBounds(L.latLngBounds(cities.map(c => c.coords)), { padding: [30, 30] });
+
+  // La carte est créée pendant l'animation d'apparition : on recalcule sa taille une fois visible.
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { setTimeout(() => map.invalidateSize(), 800); obs.disconnect(); }
+  }).observe(mapEl);
 })();
 
 // ─── Contact form ───
@@ -464,103 +453,3 @@ const navObserver = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-40% 0px -55% 0px' });
 sections.forEach(s => navObserver.observe(s));
-
-// ─── Calculateur de devis ───
-const TARIFS = {
-  couverture:  { min: 85,  max: 135, label: 'Couverture neuve tôle bac acier',           matPct: 0.45 },
-  renovation:  { min: 125, max: 210, label: 'Rénovation & renforcement anti-cyclone',     matPct: 0.38 },
-  isolation:   { min: 55,  max: 95,  label: 'Isolation thermique sous toiture',           matPct: 0.52 },
-  zinguerie:   { min: 65,  max: 115, label: 'Zinguerie & étanchéité',                    matPct: 0.42 },
-  nettoyage:   { min: 18,  max: 35,  label: 'Nettoyage démoussage toiture',               matPct: 0.12 },
-  nett_facade: { min: 14,  max: 28,  label: 'Nettoyage & traitement de façade',           matPct: 0.08 },
-  peinture:    { min: 28,  max: 55,  label: 'Peinture façade extérieure',                matPct: 0.42 },
-  ravalement:  { min: 60,  max: 105, label: 'Ravalement de façade complet',              matPct: 0.48 },
-};
-const DUREES = [
-  { max: 25,  label: '1 journée' },
-  { max: 50,  label: '1 à 2 jours' },
-  { max: 90,  label: '2 à 4 jours' },
-  { max: 150, label: '4 à 7 jours' },
-  { max: 220, label: '1 à 2 semaines' },
-  { max: 999, label: '2 à 4 semaines' },
-];
-const PRIX_MINIMUM = 1200;
-
-function animatePrice(el, newText) {
-  el.classList.remove('flash');
-  void el.offsetWidth;
-  el.textContent = newText;
-  el.classList.add('flash');
-}
-
-function calcDevis() {
-  const surface = parseInt(document.getElementById('calc-surface').value);
-  const activeType = document.querySelector('.calc-type.active');
-  const type = activeType ? activeType.dataset.val : 'couverture';
-  const villeEl = document.getElementById('calc-ville');
-  const zone = parseFloat(villeEl.value);
-  const zoneName = villeEl.options[villeEl.selectedIndex].text;
-
-  const complexBtn = document.querySelector('.calc-toggle[data-group="complex"].active');
-  const complex = complexBtn ? parseFloat(complexBtn.dataset.complex) : 1.0;
-  const accesBtn = document.querySelector('.calc-toggle[data-group="acces"].active');
-  const acces = accesBtn ? parseFloat(accesBtn.dataset.acces) : 1.0;
-  const urgenceBtn = document.querySelector('.calc-toggle[data-group="urgence"].active');
-  const urgence = urgenceBtn ? parseFloat(urgenceBtn.dataset.urgence) : 1.0;
-
-  const tarif = TARIFS[type];
-  const rawMin = tarif.min * surface * zone * complex * acces * urgence;
-  const rawMax = tarif.max * surface * zone * complex * acces * urgence;
-  const minPrice = Math.max(PRIX_MINIMUM, Math.round(rawMin / 100) * 100);
-  const maxPrice = Math.max(PRIX_MINIMUM + 400, Math.round(rawMax / 100) * 100);
-  const midPrice = (minPrice + maxPrice) / 2;
-  const matEstimate = Math.round(midPrice * tarif.matPct / 100) * 100;
-  const duree = DUREES.find(d => surface <= d.max)?.label || '2 à 4 semaines';
-  const minApplied = rawMin < PRIX_MINIMUM;
-
-  animatePrice(document.getElementById('calc-min'), minPrice.toLocaleString('fr-FR') + ' €');
-  animatePrice(document.getElementById('calc-max'), maxPrice.toLocaleString('fr-FR') + ' €');
-  document.getElementById('calc-duree').textContent = duree;
-  document.getElementById('calc-prestation-label').textContent = tarif.label;
-  document.getElementById('calc-zone-label').textContent = zoneName;
-  const matEl = document.getElementById('calc-materiaux');
-  if (matEl) matEl.textContent = '≈ ' + matEstimate.toLocaleString('fr-FR') + ' €';
-  const notice = document.getElementById('calc-min-notice');
-  if (notice) notice.style.display = minApplied ? 'flex' : 'none';
-}
-
-const calcSurface = document.getElementById('calc-surface');
-if (calcSurface) {
-  calcSurface.addEventListener('input', () => {
-    document.getElementById('calc-surface-val').textContent = calcSurface.value;
-    calcDevis();
-  });
-  document.querySelectorAll('.calc-type').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.calc-type').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      calcDevis();
-    });
-  });
-  document.getElementById('calc-ville').addEventListener('change', calcDevis);
-  document.querySelectorAll('.calc-toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const group = btn.dataset.group;
-      document.querySelectorAll(`.calc-toggle[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      calcDevis();
-    });
-  });
-  calcDevis();
-}
-
-// ─── Parallax hero shapes ───
-window.addEventListener('mousemove', (e) => {
-  const shapes = document.querySelectorAll('.shape');
-  const x = (e.clientX / window.innerWidth  - 0.5) * 20;
-  const y = (e.clientY / window.innerHeight - 0.5) * 20;
-  shapes.forEach((s, i) => {
-    const f = (i + 1) * 0.4;
-    s.style.transform = `translate(${x*f}px, ${y*f}px)`;
-  });
-});
