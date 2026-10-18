@@ -386,6 +386,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .presta:hover .presta-more { background: rgba(255,255,255,0.28); }
 .presta:hover .presta-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
+/* 10 cases sur 3 colonnes : la dernière, seule sur sa ligne, est centrée */
+@media (min-width: 901px) {
+  .presta-grid > .presta:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
+
 .presta-free {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1472,6 +1477,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .pp-lead { font-size: 1.1rem; color: var(--c-muted); max-width: 720px; margin-top: 14px; line-height: 1.7; }
 .pp-photo { margin: 0 0 8px; }
 .pp-photo img { width: 100%; max-height: 460px; object-fit: cover; border-radius: 6px; }
+.pp-photo--portrait img { max-width: 760px; max-height: 520px; object-position: center 55%; }
 .pp-photo figcaption { font-size: 0.74rem; color: var(--c-muted); margin-top: 6px; }
 .pp-body { display: grid; grid-template-columns: 1fr 320px; gap: 64px; padding: 40px 0 90px; align-items: start; }
 .pp-body h2 { font-size: 1.3rem; font-weight: 700; margin: 0 0 14px; }
