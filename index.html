@@ -5,11 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Les Toits de l'Île — Couvreur à La Réunion</title>
   <meta name="description" content="Les Toits de l'Île, couvreur basé à Saint-Gilles-les-Bains : couverture tôle et bac acier, zinguerie, isolation, façades. Contrôle gratuit des tire-fonds et de l'étanchéité." />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="canonical" href="https://site-demo.mirauxnormann.workers.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Les Toits de l'Île" />
+  <meta property="og:title" content="Les Toits de l'Île — Couvreur à La Réunion" />
+  <meta property="og:description" content="Couverture tôle et bac acier, zinguerie, isolation et façades dans les 24 communes de La Réunion. Contrôle gratuit des tire-fonds et de l'étanchéité." />
+  <meta property="og:url" content="https://site-demo.mirauxnormann.workers.dev/" />
+  <meta property="og:image" content="https://site-demo.mirauxnormann.workers.dev/assets/reunion-toiture-apres.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0f2d45" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"RoofingContractor","name":"Les Toits de l’Île","url":"https://site-demo.mirauxnormann.workers.dev/","image":"https://site-demo.mirauxnormann.workers.dev/assets/reunion-toiture-apres.jpg","logo":"https://site-demo.mirauxnormann.workers.dev/assets/opt/logo-160.png","telephone":"+33622568419","email":"contact@lecouvreur.re","address":{"@type":"PostalAddress","streetAddress":"48 rue des Sables","postalCode":"97460","addressLocality":"Saint-Gilles-les-Bains","addressRegion":"La Réunion","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":-21.0545,"longitude":55.2265},"areaServed":{"@type":"AdministrativeArea","name":"La Réunion"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:30","closes":"18:00"}]}</script>
+  <link rel="icon" type="image/png" href="assets/opt/logo-160.png" />
+  <link rel="apple-touch-icon" href="assets/opt/logo-160.png" />
+  <link rel="preload" as="image" href="assets/hero-reunion.avif" imagesrcset="assets/opt/hero-900.avif 900w, assets/hero-reunion.avif 980w" imagesizes="100vw" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -17,14 +31,30 @@
 <nav class="navbar" id="navbar">
   <div class="nav-container">
     <a href="#hero" class="nav-logo">
-      <img src="assets/logo.png" alt="" class="logo-img" />
+      <img src="assets/opt/logo-160.png" alt="" class="logo-img" width="44" height="44" />
       <span class="logo-text">Les Toits <strong>de l'Île</strong></span>
     </a>
     <ul class="nav-links">
-      <li><a href="#services">Prestations</a></li>
+      <li class="nav-has-sub">
+        <a href="#services">Prestations</a>
+        <ul class="nav-sub">
+          <li><a href="prestations/couverture">Couverture</a></li>
+          <li><a href="prestations/renovation-anticyclonique">Rénovation anticyclonique</a></li>
+          <li><a href="prestations/isolation">Isolation sous toiture</a></li>
+          <li><a href="prestations/zinguerie-etancheite">Zinguerie &amp; étanchéité</a></li>
+          <li><a href="prestations/urgences-cyclone">Urgences après cyclone</a></li>
+          <li><a href="prestations/nettoyage-toiture">Nettoyage de toiture</a></li>
+          <li><a href="prestations/nettoyage-facade">Nettoyage de façade</a></li>
+          <li><a href="prestations/peinture-facade">Peinture de façade</a></li>
+          <li><a href="prestations/ravalement-facade">Ravalement</a></li>
+          <li><a href="prestations/controle-tire-fonds-etancheite">Contrôle gratuit des fixations</a></li>
+          <li><a href="prestations/diagnostic-gratuit">Diagnostic gratuit</a></li>
+        </ul>
+      </li>
       <li><a href="#realisations">Réalisations</a></li>
       <li><a href="#avantapres">Avant/Après</a></li>
       <li><a href="#toiture-3d">La pose en 3D</a></li>
+      <li class="nav-mobile-only"><a href="#meteo">Météo</a></li>
       <li><a href="#zones">Zones</a></li>
       <li><a href="#contact" class="nav-cta">Devis gratuit</a></li>
     </ul>
@@ -37,7 +67,7 @@
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <section class="hero" id="hero">
   <div class="hero-bg">
-    <img class="hero-photo" src="assets/hero-reunion.avif" alt="Toiture en bac acier à La Réunion" />
+    <img class="hero-photo" src="assets/hero-reunion.avif" srcset="assets/opt/hero-900.avif 900w, assets/hero-reunion.avif 980w" sizes="100vw" fetchpriority="high" alt="Toiture en bac acier à La Réunion" />
     <div class="hero-overlay"></div>
   </div>
   <div class="hero-content">
@@ -72,64 +102,64 @@
     </div>
 
     <div class="presta-grid reveal-up">
-      <a class="presta" href="prestations/couverture.html">
-        <span class="presta-media"><img src="assets/reunion-toiture-apres.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/couverture">
+        <span class="presta-media"><img src="assets/opt/reunion-toiture-apres-900.webp" srcset="assets/opt/reunion-toiture-apres-500.webp 500w, assets/opt/reunion-toiture-apres-900.webp 900w" sizes="(max-width: 768px) 100vw, 400px" alt="Couverture à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Couverture</span>
-        <span class="presta-desc">Tôle ondulée, bac acier, tuiles</span>
+        <span class="presta-desc">Tôle ondulée, bac acier, aluminium</span>
       </a>
-      <a class="presta" href="prestations/renovation-anticyclonique.html">
-        <span class="presta-media"><img src="assets/prestations/renovation.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/renovation-anticyclonique">
+        <span class="presta-media"><img src="assets/opt/renovation-800.webp" srcset="assets/opt/renovation-440.webp 440w, assets/opt/renovation-800.webp 800w, assets/opt/renovation-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Rénovation anticyclonique à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Rénovation anticyclonique</span>
         <span class="presta-desc">Dépose, charpente, fixations renforcées</span>
       </a>
-      <a class="presta" href="prestations/isolation.html">
-        <span class="presta-media"><img src="assets/prestations/isolation.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/isolation">
+        <span class="presta-media"><img src="assets/opt/isolation-800.webp" srcset="assets/opt/isolation-440.webp 440w, assets/opt/isolation-800.webp 800w, assets/opt/isolation-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Isolation sous toiture à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Isolation sous toiture</span>
         <span class="presta-desc">Moins de chaleur sous la tôle</span>
       </a>
-      <a class="presta" href="prestations/zinguerie-etancheite.html">
-        <span class="presta-media"><img src="assets/prestations/zinguerie.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/zinguerie-etancheite">
+        <span class="presta-media"><img src="assets/opt/zinguerie-800.webp" srcset="assets/opt/zinguerie-440.webp 440w, assets/opt/zinguerie-800.webp 800w, assets/opt/zinguerie-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Zinguerie &amp; étanchéité à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Zinguerie &amp; étanchéité</span>
         <span class="presta-desc">Gouttières, chéneaux, solins, noues</span>
       </a>
-      <a class="presta" href="prestations/urgences-cyclone.html">
-        <span class="presta-media"><img src="assets/prestations/urgence-bache.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/urgences-cyclone">
+        <span class="presta-media"><img src="assets/opt/urgence-bache-800.webp" srcset="assets/opt/urgence-bache-440.webp 440w, assets/opt/urgence-bache-800.webp 800w, assets/opt/urgence-bache-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Urgences après cyclone à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Urgences après cyclone</span>
         <span class="presta-desc">Bâchage, tôles arrachées, fuites</span>
       </a>
-      <a class="presta" href="prestations/nettoyage-toiture.html">
-        <span class="presta-media"><img src="assets/prestations/nettoyage-toiture.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/nettoyage-toiture">
+        <span class="presta-media"><img src="assets/opt/reunion-toiture-avant-900.webp" srcset="assets/opt/reunion-toiture-avant-500.webp 500w, assets/opt/reunion-toiture-avant-900.webp 900w" sizes="(max-width: 900px) 46vw, 380px" alt="Nettoyage de toiture à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Nettoyage de toiture</span>
         <span class="presta-desc">Démoussage, traitement, entretien</span>
       </a>
-      <a class="presta" href="prestations/nettoyage-facade.html">
-        <span class="presta-media"><img src="assets/prestations/nettoyage-facade.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/nettoyage-facade">
+        <span class="presta-media"><img src="assets/opt/nettoyage-facade-800.webp" srcset="assets/opt/nettoyage-facade-440.webp 440w, assets/opt/nettoyage-facade-800.webp 800w, assets/opt/nettoyage-facade-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Nettoyage de façade à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Nettoyage de façade</span>
         <span class="presta-desc">Haute pression, anti-lichens</span>
       </a>
-      <a class="presta" href="prestations/peinture-facade.html">
-        <span class="presta-media"><img src="assets/prestations/peinture-facade.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/peinture-facade">
+        <span class="presta-media"><img src="assets/opt/peinture-facade-800.webp" srcset="assets/opt/peinture-facade-440.webp 440w, assets/opt/peinture-facade-800.webp 800w, assets/opt/peinture-facade-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Peinture de façade à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Peinture de façade</span>
         <span class="presta-desc">Peinture extérieure, lasure, enduit</span>
       </a>
-      <a class="presta" href="prestations/ravalement-facade.html">
-        <span class="presta-media"><img src="assets/prestations/ravalement.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta" href="prestations/ravalement-facade">
+        <span class="presta-media"><img src="assets/opt/ravalement-800.webp" srcset="assets/opt/ravalement-440.webp 440w, assets/opt/ravalement-800.webp 800w, assets/opt/ravalement-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Ravalement à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-name">Ravalement</span>
         <span class="presta-desc">Fissures, enduit, finition</span>
       </a>
     </div>
 
     <div class="presta-free reveal-up">
-      <a class="presta presta--wide" href="prestations/controle-tire-fonds-etancheite.html">
-        <span class="presta-media"><img src="assets/prestations/tire-fond.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta presta--wide" href="prestations/controle-tire-fonds-etancheite">
+        <span class="presta-media"><img src="assets/opt/tire-fond-800.webp" srcset="assets/opt/tire-fond-440.webp 440w, assets/opt/tire-fond-800.webp 800w, assets/opt/tire-fond-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Contrôle des tire-fonds et de l'étanchéité à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-body">
           <span class="presta-free-label">Gratuit</span>
           <span class="presta-name">Contrôle des tire-fonds et de l'étanchéité</span>
           <span class="presta-desc">Serrage, rondelles, rouille, faîtage, solins : on vérifie que votre toit tiendra la saison cyclonique.</span>
         </span>
       </a>
-      <a class="presta presta--wide" href="prestations/diagnostic-gratuit.html">
-        <span class="presta-media"><img src="assets/prestations/diagnostic.jpg" alt="" loading="lazy" /><span class="presta-more">En savoir plus</span></span>
+      <a class="presta presta--wide" href="prestations/diagnostic-gratuit">
+        <span class="presta-media"><img src="assets/opt/diagnostic-800.webp" srcset="assets/opt/diagnostic-440.webp 440w, assets/opt/diagnostic-800.webp 800w, assets/opt/diagnostic-1400.webp 1400w" sizes="(max-width: 900px) 46vw, 380px" alt="Vérification &amp; diagnostic sur place à La Réunion" loading="lazy" decoding="async" /><span class="presta-more">En savoir plus</span></span>
         <span class="presta-body">
           <span class="presta-free-label">Gratuit</span>
           <span class="presta-name">Vérification &amp; diagnostic sur place</span>
@@ -153,84 +183,84 @@
 
       <div class="gallery-item reveal-up large"
            data-category="toiture" style="--delay:0.05s"
-           data-src="assets/reunion-toiture-avant.jpg"
+           data-src="assets/opt/reunion-toiture-avant-1600.webp"
            data-title="Toiture bac acier · Avant rénovation"
            data-cat="Toiture"
            data-desc="Toiture bac acier encrassée, peinture dégradée, mousses et lichens présents. Intervention programmée pour nettoyage, traitement anti-lichens et remise en peinture complète.">
-        <div class="gallery-img photo"><img src="assets/reunion-toiture-avant.jpg" alt="Toiture avant rénovation" loading="lazy" style="object-position:center 30%"/></div>
+        <div class="gallery-img photo"><img src="assets/opt/reunion-toiture-avant-900.webp" srcset="assets/opt/reunion-toiture-avant-500.webp 500w, assets/opt/reunion-toiture-avant-900.webp 900w" sizes="(max-width: 768px) 100vw, 400px" alt="Toiture avant rénovation" loading="lazy" decoding="async" style="object-position:center 30%"/></div>
         <div class="gallery-overlay">
           <span class="go-cat">Toiture</span>
-          <h4>Toiture bac acier · Avant rénovation</h4>
+          <h3>Toiture bac acier · Avant rénovation</h3>
           <span class="go-zoom">Agrandir</span>
         </div>
       </div>
 
       <div class="gallery-item reveal-up"
            data-category="toiture" style="--delay:0.1s"
-           data-src="assets/reunion-toiture-apres.jpg"
+           data-src="assets/opt/reunion-toiture-apres-1600.webp"
            data-title="Toiture bac acier · Résultat final"
            data-cat="Toiture"
            data-desc="Toiture entièrement rénovée : nettoyage haute pression, traitement anti-lichens tropical, nouvelle peinture bac acier. Vue panoramique sur Saint-Denis et l'océan Indien.">
-        <div class="gallery-img photo"><img src="assets/reunion-toiture-apres.jpg" alt="Toiture après rénovation" loading="lazy" style="object-position:center 35%"/></div>
+        <div class="gallery-img photo"><img src="assets/opt/reunion-toiture-apres-900.webp" srcset="assets/opt/reunion-toiture-apres-500.webp 500w, assets/opt/reunion-toiture-apres-900.webp 900w" sizes="(max-width: 768px) 100vw, 400px" alt="Toiture après rénovation" loading="lazy" decoding="async" style="object-position:center 35%"/></div>
         <div class="gallery-overlay">
           <span class="go-cat">Toiture</span>
-          <h4>Toiture bac acier · Résultat final</h4>
+          <h3>Toiture bac acier · Résultat final</h3>
           <span class="go-zoom">Agrandir</span>
         </div>
       </div>
 
       <div class="gallery-item reveal-up"
            data-category="toiture" style="--delay:0.15s"
-           data-src="assets/reunion-cloture-apres.jpg"
+           data-src="assets/opt/reunion-cloture-apres-1600.webp"
            data-title="Mur de clôture · Après rénovation"
            data-cat="Toiture"
            data-desc="Mur de clôture entièrement rénové : enduit nettoyé, ragréage des fissures, application d'une peinture façade haute durabilité teinte ocre. Lames de bois conservées et traitées.">
-        <div class="gallery-img photo"><img src="assets/reunion-cloture-apres.jpg" alt="Clôture après rénovation" loading="lazy" style="object-position:center 60%"/></div>
+        <div class="gallery-img photo"><img src="assets/opt/reunion-cloture-apres-900.webp" srcset="assets/opt/reunion-cloture-apres-500.webp 500w, assets/opt/reunion-cloture-apres-900.webp 900w" sizes="(max-width: 768px) 100vw, 400px" alt="Clôture après rénovation" loading="lazy" decoding="async" style="object-position:center 60%"/></div>
         <div class="gallery-overlay">
           <span class="go-cat">Rénovation</span>
-          <h4>Mur de clôture · Après rénovation</h4>
+          <h3>Mur de clôture · Après rénovation</h3>
           <span class="go-zoom">Agrandir</span>
         </div>
       </div>
 
       <div class="gallery-item reveal-up large"
            data-category="toiture" style="--delay:0.2s"
-           data-src="assets/reunion-villa-apres.jpg"
+           data-src="assets/opt/reunion-villa-apres-1600.webp"
            data-title="Villa · Nettoyage toiture et façade"
            data-cat="Toiture"
            data-desc="Villa réunionnaise après intervention complète. Toiture bac acier verte nettoyée et traitée, façade enduit revu. Ciel bleu azur caractéristique de La Réunion après travaux terminés.">
-        <div class="gallery-img photo"><img src="assets/reunion-villa-apres.jpg" alt="Villa après rénovation" loading="lazy" style="object-position:center 40%"/></div>
+        <div class="gallery-img photo"><img src="assets/opt/reunion-villa-apres-900.webp" srcset="assets/opt/reunion-villa-apres-500.webp 500w, assets/opt/reunion-villa-apres-900.webp 900w" sizes="(max-width: 768px) 100vw, 400px" alt="Villa après rénovation" loading="lazy" decoding="async" style="object-position:center 40%"/></div>
         <div class="gallery-overlay">
           <span class="go-cat">Toiture</span>
-          <h4>Villa · Nettoyage toiture et façade</h4>
+          <h3>Villa · Nettoyage toiture et façade</h3>
           <span class="go-zoom">Agrandir</span>
         </div>
       </div>
 
       <div class="gallery-item reveal-up full-img"
            data-category="toiture" style="--delay:0.25s"
-           data-src="assets/reunion-toiture-rouge.jpg"
+           data-src="assets/opt/reunion-toiture-rouge-1600.webp"
            data-title="Toiture bordeaux · Pendant &amp; après"
            data-cat="Toiture"
            data-desc="Rénovation complète d'une toiture bac acier bordeaux. En haut : intervention en cours, artisan en sécurité sur le toit. En bas : résultat final, toiture impeccable, faîtage et chéneaux refaits.">
-        <div class="gallery-img photo"><img src="assets/reunion-toiture-rouge.jpg" alt="Toiture bordeaux pendant et après" loading="lazy"/></div>
+        <div class="gallery-img photo"><img src="assets/opt/reunion-toiture-rouge-900.webp" srcset="assets/opt/reunion-toiture-rouge-500.webp 500w, assets/opt/reunion-toiture-rouge-900.webp 900w" sizes="(max-width: 768px) 100vw, 400px" alt="Toiture bordeaux pendant et après" loading="lazy" decoding="async"/></div>
         <div class="gallery-overlay">
           <span class="go-cat">Toiture</span>
-          <h4>Toiture bordeaux · Pendant &amp; après</h4>
+          <h3>Toiture bordeaux · Pendant &amp; après</h3>
           <span class="go-zoom">Agrandir</span>
         </div>
       </div>
 
       <div class="gallery-item reveal-up large full-img"
            data-category="toiture" style="--delay:0.3s"
-           data-src="assets/reunion-drone-avantapres.jpg"
+           data-src="assets/opt/reunion-drone-avantapres-1600.webp"
            data-title="Vue drone · Avant &amp; après toiture"
            data-cat="Toiture"
            data-desc="Vue aérienne drone d'une villa avec piscine à La Réunion. En haut : toiture ancienne. En bas : après installation de panneaux et rénovation complète de la couverture bac acier rouge.">
-        <div class="gallery-img photo"><img src="assets/reunion-drone-avantapres.jpg" alt="Vue drone avant après toiture" loading="lazy"/></div>
+        <div class="gallery-img photo"><img src="assets/opt/reunion-drone-avantapres-900.webp" srcset="assets/opt/reunion-drone-avantapres-500.webp 500w, assets/opt/reunion-drone-avantapres-900.webp 900w" sizes="(max-width: 768px) 100vw, 400px" alt="Vue drone avant après toiture" loading="lazy" decoding="async"/></div>
         <div class="gallery-overlay">
           <span class="go-cat">Toiture</span>
-          <h4>Vue drone · Avant &amp; après toiture</h4>
+          <h3>Vue drone · Avant &amp; après toiture</h3>
           <span class="go-zoom">Agrandir</span>
         </div>
       </div>
@@ -257,7 +287,7 @@
   <div class="lb-backdrop" id="lbBackdrop"></div>
   <div class="lb-container">
     <div class="lb-img-wrap">
-      <img id="lbImg" src="" alt="" />
+      <img id="lbImg" alt="" />
       <div class="lb-loader" id="lbLoader"></div>
     </div>
     <div class="lb-info">
@@ -281,7 +311,7 @@
           <div class="feature-icon">✓</div>
           <div>
             <strong>Artisan certifié</strong>
-            <span>Éligible aux aides de l'État (MaPrimeRénov', CEE)</span>
+            <span>Aide aux dossiers de primes Agir Plus d'EDF Réunion</span>
           </div>
         </div>
         <div class="feature-item">
@@ -351,8 +381,8 @@
       <div class="ba-item reveal-up" style="--delay:0.1s">
         <div class="ba-item-label">Toiture bac acier</div>
         <div class="ba-slider">
-          <div class="ba-after"><img class="ba-img" src="assets/reunion-toiture-apres.jpg" alt="Toiture après rénovation" draggable="false" /></div>
-          <div class="ba-before"><img class="ba-img" src="assets/reunion-toiture-avant.jpg" alt="Toiture avant rénovation" draggable="false" style="transform:translate(0,7%) scale(1.12)" /></div>
+          <div class="ba-after"><img class="ba-img" src="assets/opt/reunion-toiture-apres-900.webp" srcset="assets/opt/reunion-toiture-apres-500.webp 500w, assets/opt/reunion-toiture-apres-900.webp 900w" sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" alt="Toiture après rénovation" draggable="false" /></div>
+          <div class="ba-before"><img class="ba-img" src="assets/opt/reunion-toiture-avant-900.webp" srcset="assets/opt/reunion-toiture-avant-500.webp 500w, assets/opt/reunion-toiture-avant-900.webp 900w" sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" alt="Toiture avant rénovation" draggable="false" style="transform:translate(0,7%) scale(1.12)" /></div>
           <div class="ba-handle">
             <div class="ba-line"></div>
             <div class="ba-btn">
@@ -372,8 +402,8 @@
       <div class="ba-item reveal-up" style="--delay:0.2s">
         <div class="ba-item-label">Mur &amp; clôture</div>
         <div class="ba-slider">
-          <div class="ba-after"><img class="ba-img" src="assets/reunion-cloture-apres.jpg" alt="Clôture après rénovation" draggable="false" /></div>
-          <div class="ba-before"><img class="ba-img" src="assets/reunion-cloture-avant.jpg" alt="Clôture avant rénovation" draggable="false" style="transform:translate(-5%,-16%) scale(1.55)" /></div>
+          <div class="ba-after"><img class="ba-img" src="assets/opt/reunion-cloture-apres-900.webp" srcset="assets/opt/reunion-cloture-apres-500.webp 500w, assets/opt/reunion-cloture-apres-900.webp 900w" sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" alt="Clôture après rénovation" draggable="false" style="transform:translate(-22%,2.2%) scale(1.48,1.06)" /></div>
+          <div class="ba-before"><img class="ba-img" src="assets/opt/reunion-cloture-avant-900.webp" srcset="assets/opt/reunion-cloture-avant-500.webp 500w, assets/opt/reunion-cloture-avant-900.webp 900w" sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" alt="Clôture avant rénovation" draggable="false" /></div>
           <div class="ba-handle">
             <div class="ba-line"></div>
             <div class="ba-btn">
@@ -393,8 +423,8 @@
       <div class="ba-item reveal-up" style="--delay:0.3s">
         <div class="ba-item-label">Villa &amp; façade</div>
         <div class="ba-slider">
-          <div class="ba-after"><img class="ba-img" src="assets/reunion-villa-apres.jpg" alt="Villa après rénovation" draggable="false" style="transform:translate(4.5%,-3%) scale(1.12)" /></div>
-          <div class="ba-before"><img class="ba-img" src="assets/reunion-villa-avant.jpg" alt="Villa avant rénovation" draggable="false" /></div>
+          <div class="ba-after"><img class="ba-img" src="assets/opt/reunion-villa-apres-900.webp" srcset="assets/opt/reunion-villa-apres-500.webp 500w, assets/opt/reunion-villa-apres-900.webp 900w" sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" alt="Villa après rénovation" draggable="false" style="transform:translate(1.9%,-6.1%) scale(1.09,1.17)" /></div>
+          <div class="ba-before"><img class="ba-img" src="assets/opt/reunion-villa-avant-900.webp" srcset="assets/opt/reunion-villa-avant-500.webp 500w, assets/opt/reunion-villa-avant-900.webp 900w" sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" alt="Villa avant rénovation" draggable="false" /></div>
           <div class="ba-handle">
             <div class="ba-line"></div>
             <div class="ba-btn">
@@ -635,23 +665,23 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="#hero" class="nav-logo">
-          <img src="assets/logo.png" alt="" class="logo-img" />
+          <img src="assets/opt/logo-160.png" alt="" class="logo-img" width="44" height="44" />
           <span class="logo-text">Les Toits <strong>de l'Île</strong></span>
         </a>
         <p>Artisan couvreur qualifié, basé à Saint-Gilles-les-Bains (974), au service des particuliers et professionnels de La Réunion.</p>
       </div>
       <div class="footer-col">
-        <h4>Prestations</h4>
+        <h2 class="footer-title">Prestations</h2>
         <ul>
-          <li><a href="prestations/couverture.html">Couverture</a></li>
-          <li><a href="prestations/renovation-anticyclonique.html">Rénovation anticyclonique</a></li>
-          <li><a href="prestations/zinguerie-etancheite.html">Zinguerie &amp; étanchéité</a></li>
-          <li><a href="prestations/urgences-cyclone.html">Urgences après cyclone</a></li>
-          <li><a href="prestations/controle-tire-fonds-etancheite.html">Contrôle gratuit des fixations</a></li>
+          <li><a href="prestations/couverture">Couverture</a></li>
+          <li><a href="prestations/renovation-anticyclonique">Rénovation anticyclonique</a></li>
+          <li><a href="prestations/zinguerie-etancheite">Zinguerie &amp; étanchéité</a></li>
+          <li><a href="prestations/urgences-cyclone">Urgences après cyclone</a></li>
+          <li><a href="prestations/controle-tire-fonds-etancheite">Contrôle gratuit des fixations</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Entreprise</h4>
+        <h2 class="footer-title">Entreprise</h2>
         <ul>
           <li><a href="#expertise">Pourquoi nous</a></li>
           <li><a href="#realisations">Réalisations</a></li>
@@ -660,7 +690,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h2 class="footer-title">Contact</h2>
         <ul>
           <li>06 22 56 84 19</li>
           <li>contact@lecouvreur.re</li>
@@ -673,7 +703,6 @@
       <p>© 2025 Les Toits de l'Île · 48 rue des Sables, 97460 Saint-Gilles-les-Bains, La Réunion</p>
       <p>Mentions légales · Politique de confidentialité</p>
     </div>
-    <p class="footer-credits">Photos d'illustration des prestations : Editor B, Martin Pettitt, ShebleyCL (Flickr, CC BY 2.0) · Fibergutter (Wikimedia Commons, CC BY-SA 4.0) · U.S. Navy, FEMA, NPS (domaine public) · GeorgeTan#5, Retired electrician, OathOn (Wikimedia Commons, CC0).</p>
   </div>
 </footer>
 

@@ -1,0 +1,5 @@
+# Images optimisées : mises en cache 30 jours par les navigateurs
+/assets/opt/*
+  Cache-Control: public, max-age=2592000
+/assets/hero-reunion.avif
+  Cache-Control: public, max-age=2592000

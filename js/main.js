@@ -11,15 +11,14 @@ window.addEventListener('scroll', () => {
 // ─── Mobile burger menu ───
 const burger = document.getElementById('burger');
 const navLinks = document.querySelector('.nav-links');
-burger.addEventListener('click', () => {
-  burger.classList.toggle('open');
-  navLinks.classList.toggle('open');
-});
+function setMenu(open) {
+  burger.classList.toggle('open', open);
+  navLinks.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open); // bloque le défilement de la page derrière le menu
+}
+burger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
 navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    burger.classList.remove('open');
-    navLinks.classList.remove('open');
-  });
+  link.addEventListener('click', () => setMenu(false));
 });
 
 // ─── Reveal on scroll ───
@@ -316,7 +315,7 @@ lightbox.addEventListener('touchend', e => {
     content.innerHTML = `
       <div class="meteo-header">
         <div class="meteo-location">📍 <strong>${city}</strong></div>
-        <div class="meteo-updated">Mis à jour à ${updated}</div>
+        <div class="meteo-updated">Mis à jour à ${updated}${precise ? '' : ' · <button type="button" class="meteo-locate">Utiliser ma position exacte</button>'}</div>
       </div>
       <div class="meteo-current">
         <div class="meteo-main">
@@ -372,20 +371,41 @@ lightbox.addEventListener('touchend', e => {
     denied.style.display = 'none';
   }
 
-  // On affiche tout de suite la météo de la ville estimée, puis on l'affine
-  // si le visiteur accepte de partager sa position.
-  async function load() {
-    getBrowserLocation()
-      .then(loc => { precise = true; return show(loc); })
-      .catch(() => {});
-    if (precise) return;
+  let lastPrecise = null;
+
+  // Position précise : seulement si le visiteur l'a déjà autorisée ou s'il clique sur le bouton
+  // (demander la position dès l'ouverture de la page est intrusif, surtout sur téléphone).
+  async function usePrecise() {
     try {
-      const loc = await getIpLocation();
-      if (!precise) await show(loc);
+      lastPrecise = await getBrowserLocation();
+      precise = true;
+      await show(lastPrecise);
+    } catch { /* refus ou indisponible : on garde la ville estimée */ }
+  }
+  content.addEventListener('click', e => {
+    if (!e.target.closest('.meteo-locate')) return;
+    e.target.textContent = 'Localisation…';
+    usePrecise();
+  });
+
+  async function load() {
+    if (precise && lastPrecise) {
+      try { await show(lastPrecise); return; } catch {}
+    }
+    try {
+      if (navigator.permissions) {
+        const st = await navigator.permissions.query({ name: 'geolocation' });
+        if (st.state === 'granted') { await usePrecise(); if (precise) return; }
+      }
+    } catch {}
+    try {
+      await show(await getIpLocation());
     } catch {
-      if (!precise) {
-        try { await show(FALLBACK); }
-        catch { loading.innerHTML = '<p style="color:#b91c1c;padding:40px;text-align:center">Météo momentanément indisponible.</p>'; }
+      try { await show(FALLBACK); }
+      catch {
+        // service météo momentanément indisponible : nouvel essai dans 20 secondes
+        if (content.style.display !== 'block') loading.innerHTML = '<p style="padding:40px;text-align:center">Météo momentanément indisponible, nouvel essai en cours…</p>';
+        setTimeout(load, 20000);
       }
     }
   }
@@ -465,7 +485,7 @@ lightbox.addEventListener('touchend', e => {
   ];
 
   cities.forEach(city => {
-    L.marker(city.coords, { icon: city.main ? mainIcon : cityIcon })
+    L.marker(city.coords, { icon: city.main ? mainIcon : cityIcon, title: city.name, alt: city.name })
       .addTo(map)
       .bindPopup(city.label);
   });
