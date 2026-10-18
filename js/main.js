@@ -340,20 +340,54 @@ lightbox.addEventListener('touchend', e => {
     content.style.display = 'block';
   }
 
-  function load() {
-    navigator.geolocation.getCurrentPosition(
-      async pos => {
-        const { latitude: lat, longitude: lon } = pos.coords;
-        try {
-          const [weather, city] = await Promise.all([getWeather(lat, lon), getCity(lat, lon)]);
-          render(city, weather);
-        } catch {
-          loading.innerHTML = '<p style="color:#f87171;padding:40px;text-align:center">Erreur de chargement météo.</p>';
-        }
-      },
-      () => { loading.style.display = 'none'; denied.style.display = 'block'; },
-      { timeout: 10000 }
-    );
+  // Position approximative d'après la connexion internet (sans autorisation à demander).
+  async function getIpLocation() {
+    const r = await fetch('https://get.geojs.io/v1/ip/geo.json');
+    const d = await r.json();
+    if (!d.latitude || !d.longitude) throw new Error('position IP inconnue');
+    return { lat: +d.latitude, lon: +d.longitude, city: d.city || null };
+  }
+
+  // Position précise du navigateur, seulement si le visiteur l'autorise.
+  function getBrowserLocation() {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) return reject(new Error('géolocalisation indisponible'));
+      navigator.geolocation.getCurrentPosition(
+        pos => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude, city: null }),
+        reject,
+        { timeout: 15000, maximumAge: 10 * 60 * 1000 }
+      );
+    });
+  }
+
+  const FALLBACK = { lat: -21.0545, lon: 55.2265, city: 'Saint-Gilles-les-Bains' };
+  let precise = false;
+
+  async function show(loc) {
+    const [weather, city] = await Promise.all([
+      getWeather(loc.lat, loc.lon),
+      loc.city ? Promise.resolve(loc.city) : getCity(loc.lat, loc.lon),
+    ]);
+    render(city, weather);
+    denied.style.display = 'none';
+  }
+
+  // On affiche tout de suite la météo de la ville estimée, puis on l'affine
+  // si le visiteur accepte de partager sa position.
+  async function load() {
+    getBrowserLocation()
+      .then(loc => { precise = true; return show(loc); })
+      .catch(() => {});
+    if (precise) return;
+    try {
+      const loc = await getIpLocation();
+      if (!precise) await show(loc);
+    } catch {
+      if (!precise) {
+        try { await show(FALLBACK); }
+        catch { loading.innerHTML = '<p style="color:#b91c1c;padding:40px;text-align:center">Météo momentanément indisponible.</p>'; }
+      }
+    }
   }
 
   load();
@@ -401,14 +435,33 @@ lightbox.addEventListener('touchend', e => {
     popupAnchor: [0, -10],
   });
 
+  // Siège + les 24 communes de La Réunion (toutes desservies).
   const cities = [
     { name: 'Saint-Gilles-les-Bains', coords: [-21.0545, 55.2265], main: true,  label: '<strong>Les Toits de l\'Île</strong><br>48 rue des Sables, Saint-Gilles-les-Bains' },
-    { name: 'Saint-Denis', coords: [-20.879, 55.448], main: false, label: '<strong>Saint-Denis</strong><br>Zone d\'intervention' },
-    { name: 'Saint-Paul',   coords: [-21.008, 55.274], main: false, label: '<strong>Saint-Paul</strong><br>Zone d\'intervention' },
-    { name: 'Saint-Pierre', coords: [-21.339, 55.477], main: false, label: '<strong>Saint-Pierre</strong><br>Zone d\'intervention' },
-    { name: 'Le Tampon',    coords: [-21.277, 55.525], main: false, label: '<strong>Le Tampon</strong><br>Zone d\'intervention' },
-    { name: 'Saint-Leu',    coords: [-21.149, 55.284], main: false, label: '<strong>Saint-Leu</strong><br>Zone d\'intervention' },
-    { name: 'Saint-Benoît', coords: [-21.033, 55.712], main: false, label: '<strong>Saint-Benoît</strong><br>Zone d\'intervention' },
+    { name: "Saint-Paul", coords: [-21.0096, 55.2707], main: false, label: "<strong>Saint-Paul</strong><br>Commune desservie" },
+    { name: "Le Port", coords: [-20.937, 55.2919], main: false, label: "<strong>Le Port</strong><br>Commune desservie" },
+    { name: "La Possession", coords: [-20.9253, 55.3358], main: false, label: "<strong>La Possession</strong><br>Commune desservie" },
+    { name: "Trois-Bassins", coords: [-21.1044, 55.2988], main: false, label: "<strong>Trois-Bassins</strong><br>Commune desservie" },
+    { name: "Saint-Leu", coords: [-21.1706, 55.2886], main: false, label: "<strong>Saint-Leu</strong><br>Commune desservie" },
+    { name: "Les Avirons", coords: [-21.242, 55.339], main: false, label: "<strong>Les Avirons</strong><br>Commune desservie" },
+    { name: "L’Étang-Salé", coords: [-21.265, 55.366], main: false, label: "<strong>L’Étang-Salé</strong><br>Commune desservie" },
+    { name: "Saint-Denis", coords: [-20.8823, 55.4504], main: false, label: "<strong>Saint-Denis</strong><br>Commune desservie" },
+    { name: "Sainte-Marie", coords: [-20.8969, 55.549], main: false, label: "<strong>Sainte-Marie</strong><br>Commune desservie" },
+    { name: "Sainte-Suzanne", coords: [-20.9061, 55.6067], main: false, label: "<strong>Sainte-Suzanne</strong><br>Commune desservie" },
+    { name: "Saint-André", coords: [-20.9633, 55.6503], main: false, label: "<strong>Saint-André</strong><br>Commune desservie" },
+    { name: "Bras-Panon", coords: [-21.0017, 55.6767], main: false, label: "<strong>Bras-Panon</strong><br>Commune desservie" },
+    { name: "Saint-Benoît", coords: [-21.034, 55.713], main: false, label: "<strong>Saint-Benoît</strong><br>Commune desservie" },
+    { name: "Sainte-Rose", coords: [-21.1272, 55.7936], main: false, label: "<strong>Sainte-Rose</strong><br>Commune desservie" },
+    { name: "La Plaine-des-Palmistes", coords: [-21.135, 55.628], main: false, label: "<strong>La Plaine-des-Palmistes</strong><br>Commune desservie" },
+    { name: "Salazie", coords: [-21.027, 55.539], main: false, label: "<strong>Salazie</strong><br>Commune desservie" },
+    { name: "Saint-Louis", coords: [-21.286, 55.411], main: false, label: "<strong>Saint-Louis</strong><br>Commune desservie" },
+    { name: "Saint-Pierre", coords: [-21.3393, 55.4781], main: false, label: "<strong>Saint-Pierre</strong><br>Commune desservie" },
+    { name: "Le Tampon", coords: [-21.278, 55.517], main: false, label: "<strong>Le Tampon</strong><br>Commune desservie" },
+    { name: "Entre-Deux", coords: [-21.247, 55.472], main: false, label: "<strong>Entre-Deux</strong><br>Commune desservie" },
+    { name: "Petite-Île", coords: [-21.354, 55.565], main: false, label: "<strong>Petite-Île</strong><br>Commune desservie" },
+    { name: "Saint-Joseph", coords: [-21.378, 55.619], main: false, label: "<strong>Saint-Joseph</strong><br>Commune desservie" },
+    { name: "Saint-Philippe", coords: [-21.359, 55.768], main: false, label: "<strong>Saint-Philippe</strong><br>Commune desservie" },
+    { name: "Cilaos", coords: [-21.134, 55.472], main: false, label: "<strong>Cilaos</strong><br>Commune desservie" },
   ];
 
   cities.forEach(city => {
@@ -416,11 +469,12 @@ lightbox.addEventListener('touchend', e => {
       .addTo(map)
       .bindPopup(city.label);
   });
-  map.fitBounds(L.latLngBounds(cities.map(c => c.coords)), { padding: [30, 30] });
+  const fit = () => map.fitBounds(L.latLngBounds(cities.map(c => c.coords)), { padding: [20, 20] });
+  fit();
 
   // La carte est créée pendant l'animation d'apparition : on recalcule sa taille une fois visible.
   new IntersectionObserver((entries, obs) => {
-    if (entries[0].isIntersecting) { setTimeout(() => map.invalidateSize(), 800); obs.disconnect(); }
+    if (entries[0].isIntersecting) { setTimeout(() => { map.invalidateSize(); fit(); }, 800); obs.disconnect(); }
   }).observe(mapEl);
 })();
 
