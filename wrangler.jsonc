@@ -1,0 +1,14 @@
+{
+  "name": "site-demo",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-29",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    { "name": "DEVIS", "destination_address": "lestoitsdelile@gmail.com" }
+  ]
+}
