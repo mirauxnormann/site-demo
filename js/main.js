@@ -502,15 +502,40 @@ lightbox.addEventListener('touchend', e => {
 const form = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
 if (form) {
-  form.addEventListener('submit', (e) => {
+  // Les demandes de devis sont envoyées par email via FormSubmit (service gratuit, sans compte).
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
+    const label = btn.querySelector('span');
     btn.disabled = true;
-    btn.querySelector('span').textContent = 'Envoi en cours…';
-    setTimeout(() => {
+    label.textContent = 'Envoi en cours…';
+    const d = Object.fromEntries(new FormData(form));
+    if (d._honey) return; // robot : on ignore
+    const payload = {
+      Nom: d.nom,
+      Téléphone: d.tel,
+      Email: d.email || 'non renseigné',
+      'Type de travaux': d.service || 'non précisé',
+      Message: d.message || '',
+      _subject: `Nouvelle demande de devis — ${d.nom}`,
+      _template: 'table',
+      _captcha: 'false'
+    };
+    if (d.email) payload._replyto = d.email;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/lestoitsdelile@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) throw new Error(r.status);
       form.style.display = 'none';
       formSuccess.classList.add('show');
-    }, 1200);
+    } catch (err) {
+      btn.disabled = false;
+      label.textContent = 'Envoyer ma demande';
+      alert("L'envoi n'a pas fonctionné. Appelez-nous au 06 93 42 73 08 ou écrivez à lestoitsdelile@gmail.com.");
+    }
   });
 }
 
