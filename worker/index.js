@@ -57,6 +57,11 @@ async function sendQuote(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // Une seule adresse pour Google : www.lestoitsdelile.re → lestoitsdelile.re
+    if (url.hostname === 'www.lestoitsdelile.re') {
+      url.hostname = 'lestoitsdelile.re';
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === '/api/devis') {
       if (request.method !== 'POST') return json({ success: false }, 405);
       return sendQuote(request, env);
