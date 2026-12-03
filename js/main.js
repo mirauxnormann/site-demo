@@ -502,7 +502,7 @@ lightbox.addEventListener('touchend', e => {
 const form = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
 if (form) {
-  // Les demandes de devis sont envoyées par email via FormSubmit (service gratuit, sans compte).
+  // Les demandes de devis sont envoyées par email (lestoitsdelile@gmail.com) via Web3Forms.
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
@@ -510,31 +510,38 @@ if (form) {
     btn.disabled = true;
     label.textContent = 'Envoi en cours…';
     const d = Object.fromEntries(new FormData(form));
-    if (d._honey) return; // robot : on ignore
+    if (d.botcheck) return; // case cachée cochée = robot : on n'envoie rien
     const payload = {
+      access_key: '5e032bd9-95c5-4986-98ef-343eb29e3bec',
+      subject: `Nouvelle demande de devis — ${d.nom}`,
+      from_name: "Site Les Toits de l'Île",
       Nom: d.nom,
       Téléphone: d.tel,
       Email: d.email || 'non renseigné',
       'Type de travaux': d.service || 'non précisé',
-      Message: d.message || '',
-      _subject: `Nouvelle demande de devis — ${d.nom}`,
-      _template: 'table',
-      _captcha: 'false'
+      Message: d.message || ''
     };
-    if (d.email) payload._replyto = d.email;
+    if (d.email) payload.replyto = d.email;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000); // pas de blocage infini
     try {
-      const r = await fetch('https://formsubmit.co/ajax/lestoitsdelile@gmail.com', {
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
+        signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)
       });
-      if (!r.ok) throw new Error(r.status);
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok || !res.success) throw new Error(res.message || r.status);
       form.style.display = 'none';
       formSuccess.classList.add('show');
     } catch (err) {
+      console.error('Envoi du formulaire :', err);
       btn.disabled = false;
       label.textContent = 'Envoyer ma demande';
       alert("L'envoi n'a pas fonctionné. Appelez-nous au 06 93 42 73 08 ou écrivez à lestoitsdelile@gmail.com.");
+    } finally {
+      clearTimeout(timer);
     }
   });
 }
